@@ -1,5 +1,7 @@
 const _ = require('lodash')
-require('mocha')
+// Mocha's prebuilt browser bundle. It sets the global `Mocha` used below and,
+// unlike `require('mocha')`, needs no Node built-ins from webpack.
+require('mocha/mocha.js')
 
 // Ignored by design
 const ignoredTests = [

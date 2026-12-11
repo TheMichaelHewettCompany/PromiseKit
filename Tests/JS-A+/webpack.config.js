@@ -12,21 +12,9 @@ module.exports = {
   stats: {
     warnings: false
   },
-  module: {
-    rules: [
-      {
-        test: /\.js$/,
-        exclude: /(node_modules)/,
-        use: {
-          loader: 'babel-loader',
-          options: {
-            presets: ['env']
-          }
-        }
-      }
-    ]
-  },
-  node: {
-    fs: 'empty'
-  },
+  plugins: [
+    // webpack 5 stopped shimming Node globals. `assert` pulls in `util`, which
+    // reads `process.env`, and JavaScriptCore has no `process`.
+    new webpack.ProvidePlugin({ process: 'process/browser.js' })
+  ],
 };
